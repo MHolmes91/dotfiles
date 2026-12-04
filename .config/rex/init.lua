@@ -1,0 +1,10 @@
+rex.unbind("alt+cmd+left")
+rex.unbind("alt+cmd+right")
+rex.unbind("alt+cmd+up")
+rex.unbind("alt+cmd+down")
+rex.unbind("alt+cmd+f")
+
+rex.bind("ctrl+alt+left", "pane.focus", { direction = "left" })
+rex.bind("ctrl+alt+right", "pane.focus", { direction = "right" })
+rex.bind("ctrl+alt+up", "pane.focus", { direction = "up" })
+rex.bind("ctrl+alt+down", "pane.focus", { direction = "down" })
