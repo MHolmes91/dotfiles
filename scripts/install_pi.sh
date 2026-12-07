@@ -71,6 +71,7 @@ fi
 # Pi merges this personal package declaration into its existing settings;
 # credentials, model choices, and other packages remain machine-local.
 pi install npm:pi-vim
+bash "$(dirname "${BASH_SOURCE[0]}")/install_pi_extensions.sh"
 bash "$(dirname "${BASH_SOURCE[0]}")/install_pi_subagents.sh"
 
 # Pi adds or replaces these named user-level MCP entries without touching
