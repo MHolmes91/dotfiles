@@ -14,7 +14,7 @@ The installer seeds the files in this directory without overwriting existing cop
 
 | Extension | Default and where to change it |
 | --- | --- |
-| `pi-lens` | Diagnostics with quick startup; global autoformat and autofix are off. Edit `~/.pi-lens/config.json`, or `extensions/pi-lens.json` in a custom profile if there is no home config. `PI_LENS_CONFIG_PATH` takes precedence. |
+| `pi-lens` | Diagnostics with quick startup; the widget, LSP footer status, global autoformat, and autofix are off by default. Use `/lens-widget-toggle` to show the compact widget. Edit `~/.pi-lens/config.json`, or `extensions/pi-lens.json` in a custom profile if there is no home config. `PI_LENS_CONFIG_PATH` takes precedence. |
 | `pi-memory` | Stores Markdown inside the active profile's `memory/` by default. Automatic exit summaries are off; explicit memory tools still work. Override `PI_MEMORY_DIR` or `PI_MEMORY_EXIT_SUMMARY` before starting Pi. For search, the installer runs `npm install -g @tobilu/qmd` unless `qmd` is already on `PATH`. Use a Node/npm installation with a writable global prefix and its `bin` directory on `PATH`. |
 | `pi-context-view` | `/context` uses a 24×12 map. Edit `extensions/pi-context-view.json` in the profile. |
 | `pi-goal-x` | `/goal` does not select an existing goal or continue automatically by default. `/goal-settings` can save changes to the profile's `pi-goal-x-settings.json` or override them per project. |

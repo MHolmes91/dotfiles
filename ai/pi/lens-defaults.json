@@ -1,5 +1,7 @@
 {
   "startup": { "mode": "quick" },
   "format": { "enabled": false },
-  "autofix": { "enabled": false }
+  "autofix": { "enabled": false },
+  "ui": { "hideLspStatus": true, "compactWidget": true },
+  "widget": { "visible": false }
 }
