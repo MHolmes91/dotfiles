@@ -32,7 +32,7 @@ for package in \
   pi-cues@0.2.0 \
   pi-background-tasks@2.6.10 \
   @luxass/pi-btw@0.3.1; do
-  pi --agent-dir "$agent_dir" install "npm:$package" --no-approve
+  PI_CODING_AGENT_DIR="$agent_dir" pi install "npm:$package" --no-approve
 done
 
 node - "$config_dir" "$agent_dir" <<'JS'
