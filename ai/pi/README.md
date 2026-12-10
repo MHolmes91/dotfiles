@@ -8,6 +8,20 @@ bash scripts/install_pi_extensions.sh
 
 Use this on a machine with Pi and Node.js/npm already installed (tested with Pi 1.8.0 and Node 26; the extensions require Node 22.19+). `bash scripts/install_pi.sh` runs it as part of the full Pi, subagent, and MCP setup. Restart Pi after installing. `pi list` shows the pinned packages. To use a separate profile, set `PI_CODING_AGENT_DIR` both when installing and when starting Pi.
 
+## Brave Search MCP
+
+`bash scripts/install_pi.sh` configures Brave Search to use `BRAVE_API_KEY`. Run `bash scripts/install_op.sh` to set up 1Password CLI on its own; it reuses an installed `op`.
+
+From this checkout, sign in if needed and set the secret reference (copy it from the key field in 1Password):
+
+```sh
+eval "$(op signin)"
+export BRAVE_OP_REF='op://Your Vault/Brave Search/credential'
+bash scripts/pi_with_brave.sh
+```
+
+The launcher reads the key once before starting Pi. Searches and MCP reconnects in that Pi process do not contact 1Password, even if the `op` session expires. Sign in again only if a later launch needs it. The key is not saved to disk by the launcher. To check the MCP connection instead of starting an interactive session, run `bash scripts/pi_with_brave.sh mcp list`.
+
 ## Saved defaults
 
 The installer seeds the files in this directory without overwriting existing copies. It merges the package list, the pi-cues bundle path, and a missing `btw.tools` setting into the profile's `settings.json`; it does not use or copy credentials, model choices, MCP config, or session state. To share future changes, update the corresponding file here and apply the change to machines that already have a copy. For `/btw`, keep the portable tool defaults in the installer rather than checking in your entire `settings.json`.

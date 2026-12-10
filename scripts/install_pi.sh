@@ -25,7 +25,9 @@ pi mcp add playwright \
   --description 'Automate and inspect web pages in isolated headless Chrome.' \
   -- npx -y @playwright/mcp@0.0.86 --headless --isolated --browser chrome
 
-# Store only the environment reference, never the Brave API key itself.
+bash "$(dirname "${BASH_SOURCE[0]}")/install_op.sh"
+
+# The launcher loads the key once before Pi starts, not on MCP connections.
 pi mcp add brave-search \
   --description 'Search the public web with Brave Search.' \
   --exposure direct \
@@ -50,4 +52,4 @@ fi
 
 echo "Pi packages and MCP servers configured. Run /reload in existing Pi sessions."
 echo '1Password Environments MCP requires the desktop app.'
-echo 'Playwright requires Google Chrome. Brave Search requires BRAVE_API_KEY in the Pi environment.'
+echo 'Playwright requires Google Chrome. For Brave Search, see scripts/pi_with_brave.sh and ai/pi/README.md.'
