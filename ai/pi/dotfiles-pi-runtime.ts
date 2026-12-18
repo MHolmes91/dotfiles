@@ -7,5 +7,5 @@ export default function () {
   process.env.PI_MEMORY_EXIT_SUMMARY ??= "off";
   // Keep the shell task manager without extra agent runners or provider hooks.
   process.env.PI_BG_FEATURES ??= "process";
-  process.env.PI_BG_DOCK_SHORTCUT ??= "ctrl+alt+b";
+  process.env.PI_BG_DOCK_SHORTCUT ??= "shift+down";
 }
