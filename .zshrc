@@ -78,6 +78,10 @@ export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
 # Quick helpers
+opssh() {
+  command bash "$DOTFILES_ROOT/scripts/op_ssh.sh" "$@"
+}
+
 fzrg() {
   local location=${1:-.}
   rg "" "$location" | fzf
