@@ -17,6 +17,7 @@
     "pulseaudio",
     "cpu",
     "battery",
+    "custom/weather",
     "clock",
   ],
   "hyprland/workspaces": {
@@ -72,11 +73,11 @@
     "on-click-right": "omarchy-launch-floating-terminal-with-presentation omarchy-tz-select",
   },
   "custom/weather": {
-    "exec": "$OMARCHY_PATH/default/waybar/weather.sh",
+    "exec": "/usr/bin/python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/modules/weather.py\"",
     "return-type": "json",
-    "interval": 60,
-    "tooltip": false,
-    "on-click": "notify-send -u low \"$(omarchy-weather-status)\""
+    "interval": 600,
+    "tooltip": true,
+    "on-click": "xdg-open https://wttr.in/"
   },
   "network": {
     "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
