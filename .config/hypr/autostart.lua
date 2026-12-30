@@ -1,4 +1,4 @@
--- Standalone session startup; keep the old Omarchy autostart.conf separate.
+-- Standalone session startup.
 hl.on("hyprland.start", function()
     hl.exec_cmd("uwsm finalize")
     hl.exec_cmd("uwsm app -- waybar")

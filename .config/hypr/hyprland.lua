@@ -1,4 +1,4 @@
--- Standalone Arch workstation session. Legacy Omarchy uses the .conf fragments.
+-- Standalone Arch workstation session.
 local dir = (os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")) .. "/hypr/"
 -- Use an optional host-local display layout; do not share it in dotfiles.
 local monitors = dir .. "monitors.local.lua"
