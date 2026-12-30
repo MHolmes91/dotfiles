@@ -6,7 +6,12 @@
   "height": 26,
   "modules-left": ["custom/update", "custom/omarchy", "hyprland/workspaces"],
   "modules-center": ["custom/other-media", "custom/spotify"],
-  "modules-right": ["group/tray-expander", "bluetooth", "network", "pulseaudio", "cpu", "battery", "custom/weather", "custom/dnd", "clock"],
+  "modules-right": [
+    "custom/recording", "custom/syncthing",
+    // Uncomment to restore application tray icons.
+    // "tray",
+    "bluetooth", "network", "pulseaudio", "cpu", "battery", "custom/dnd", "custom/weather", "clock"
+  ],
   "hyprland/workspaces": {
     "on-click": "activate",
     "format": "{icon}",
@@ -91,12 +96,6 @@
     "on-click": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/arch-actions.sh\" audio",
     "on-click-right": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/arch-actions.sh\" mute"
   },
-  "group/tray-expander": {
-    "orientation": "inherit",
-    "drawer": {"transition-duration": 600, "children-class": "tray-group-item"},
-    "modules": ["custom/expand-icon", "custom/recording", "custom/syncthing", "tray"]
-  },
-  "custom/expand-icon": {"format": " ", "tooltip": false},
   "custom/recording": {
     "exec": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/arch-recording.sh\" status",
     "return-type": "json",

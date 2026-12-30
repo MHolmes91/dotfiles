@@ -86,9 +86,7 @@ tooltip {
   opacity: 0;
 }
 
-#custom-screenrecording-indicator,
-#custom-idle-indicator,
-#custom-notification-silencing-indicator {
+#custom-screenrecording-indicator {
   min-width: 12px;
   margin-left: 5px;
   margin-right: 0;
@@ -119,20 +117,6 @@ tooltip {
 .custom-spotify {
   background-color: #1db954;
   color: black;
-}
-
-#custom-voxtype {
-  min-width: 12px;
-  margin: 0 0 0 7.5px;
-}
-
-#custom-voxtype.recording {
-  color: #a55555;
-}
-
-#custom-idle-indicator.active,
-#custom-notification-silencing-indicator.active {
-  color: #a55555;
 }
 
 #custom-weather {
