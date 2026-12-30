@@ -1,0 +1,112 @@
+{
+  "reload_style_on_change": true,
+  "layer": "top",
+  "position": "top",
+  "spacing": 0,
+  "height": 26,
+  "modules-left": ["custom/update", "custom/omarchy", "hyprland/workspaces"],
+  "modules-center": ["custom/other-media", "custom/spotify"],
+  "modules-right": ["group/tray-expander", "bluetooth", "network", "pulseaudio", "cpu", "battery", "custom/weather", "clock"],
+  "hyprland/workspaces": {
+    "on-click": "activate",
+    "format": "{icon}",
+    "format-icons": {"default": "", "1": "1", "2": "2", "3": "3", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9", "10": "0", "active": "󱓻"},
+    "persistent-workspaces": {"1": [], "2": [], "3": [], "4": [], "5": []}
+  },
+  "custom/omarchy": {
+    "format": "󰣇",
+    "on-click": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/arch-actions.sh\" menu",
+    "on-click-right": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/arch-actions.sh\" terminal",
+    "tooltip-format": "Applications (left click) · Terminal (right click)"
+  },
+  "custom/update": {
+    "format": "",
+    "on-click": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/arch-actions.sh\" updates",
+    "tooltip-format": "Check for Arch package updates"
+  },
+  "cpu": {
+    "interval": 5,
+    "format": "󰍛",
+    "on-click": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/arch-actions.sh\" cpu"
+  },
+  "clock": {
+    "format": "{:L%a %b %d %r}",
+    "format-alt": "{:L%d %B W%V %Y}",
+    "interval": 1,
+    "tooltip": false,
+    "on-click-right": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/arch-actions.sh\" timezone"
+  },
+  "custom/weather": {
+    "exec": "/usr/bin/python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/modules/weather.py\"",
+    "return-type": "json",
+    "interval": 600,
+    "tooltip": true,
+    "on-click": "xdg-open https://wttr.in/"
+  },
+  "network": {
+    "format-icons": ["󰤯", "󰤟", "󰤢", "󰤨"],
+    "format-wifi": "{icon}",
+    "format-ethernet": "󰀂",
+    "format-disconnected": "󰤮",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+    "tooltip-format-ethernet": "Connected",
+    "tooltip-format-disconnected": "Disconnected",
+    "interval": 3,
+    "on-click": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/arch-actions.sh\" wifi"
+  },
+  "battery": {
+    "format": "{capacity}% {icon}",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "",
+    "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+    "tooltip-format-discharging": "{power:>1.0f}W↓ {capacity}%",
+    "tooltip-format-charging": "{power:>1.0f}W↑ {capacity}%",
+    "on-click": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/arch-actions.sh\" power",
+    "on-click-right": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/arch-actions.sh\" battery",
+    "states": {"warning": 20, "critical": 10}
+  },
+  "bluetooth": {
+    "format": "",
+    "format-disabled": "󰂲",
+    "format-off": "󰂲",
+    "format-connected": "󰂱",
+    "format-no-controller": "",
+    "tooltip-format": "Devices connected: {num_connections}",
+    "on-click": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/arch-actions.sh\" bluetooth"
+  },
+  "pulseaudio": {
+    "format": "{icon}",
+    "format-muted": "",
+    "format-icons": {"headphone": "", "headset": "󰋎", "default": ["", "", ""]},
+    "tooltip-format": "Playing at {volume}%",
+    "scroll-step": 5,
+    "on-click": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/arch-actions.sh\" audio",
+    "on-click-right": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/arch-actions.sh\" mute"
+  },
+  "group/tray-expander": {
+    "orientation": "inherit",
+    "drawer": {"transition-duration": 600, "children-class": "tray-group-item"},
+    "modules": ["custom/expand-icon", "custom/recording", "tray"]
+  },
+  "custom/expand-icon": {"format": " ", "tooltip": false},
+  "custom/recording": {
+    "exec": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/arch-recording.sh\" status",
+    "return-type": "json",
+    "interval": 2,
+    "on-click": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/arch-recording.sh\" toggle"
+  },
+  "custom/spotify": {
+    "exec": "/usr/bin/python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/modules/mediaplayer.py\" --player spotify",
+    "format": "{}  ",
+    "return-type": "json",
+    "on-click": "playerctl -p spotify play-pause",
+    "on-click-right": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/arch-actions.sh\" spotify"
+  },
+  "custom/other-media": {
+    "exec": "/usr/bin/python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/modules/mediaplayer.py\" --exclude spotify",
+    "format": "{}",
+    "return-type": "json",
+    "on-click": "playerctl -i spotify play-pause"
+  },
+  "tray": {"icon-size": 12, "spacing": 12}
+}
