@@ -25,7 +25,7 @@ link_config() {
   ln -s -- "$source" "$target"
 }
 
-for file in hyprland.lua autostart.lua bindings.lua navigation.lua looknfeel.lua hypridle.conf hyprlock.conf; do
+for file in hyprland.lua autostart.lua bindings.lua navigation.lua desktop-keys.lua looknfeel.lua hypridle.conf hyprlock.conf; do
   link_config ".config/hypr/$file" "$config/hypr/$file"
 done
 link_config .config/waybar/config-arch.jsonc "$config/waybar/config.jsonc"

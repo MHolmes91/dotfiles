@@ -2,6 +2,35 @@
 set -euo pipefail
 
 platform=$(uname -s)
+with_ssh_agent=false
+case "$#:${1:-}" in
+  0:) ;;
+  1:--with-ssh-agent) with_ssh_agent=true ;;
+  1:-h|1:--help)
+    printf 'Usage: %s [--with-ssh-agent (Arch Linux)]\n' "${0##*/}"
+    exit 0
+    ;;
+  *) printf 'Usage: %s [--with-ssh-agent (Arch Linux)]\n' "${0##*/}" >&2; exit 2 ;;
+esac
+
+ensure_arch_ssh_agent() {
+  local helper
+  if [[ "$platform" != Linux || ! -f /etc/arch-release ]] || ! command -v pacman >/dev/null 2>&1; then
+    echo '--with-ssh-agent currently supports Arch Linux only.' >&2
+    return 1
+  fi
+  if pacman -Qq 1password openssh >/dev/null 2>&1; then
+    return
+  fi
+  for helper in paru yay; do
+    if command -v "$helper" >/dev/null 2>&1; then
+      "$helper" -S --needed 1password openssh
+      return
+    fi
+  done
+  echo 'Install paru or yay, or install 1Password and OpenSSH first: https://support.1password.com/install-linux/#arch-linux' >&2
+  return 1
+}
 
 install_op_linux() (
   local version=v2.43.0 arch checksum tmp tool
@@ -59,5 +88,18 @@ ensure_op() {
   fi
 }
 
+if "$with_ssh_agent"; then
+  ensure_arch_ssh_agent
+fi
 ensure_op
 op --version
+
+if "$with_ssh_agent"; then
+  if [[ -S "$HOME/.1password/agent.sock" ]] && SSH_AUTH_SOCK="$HOME/.1password/agent.sock" ssh-add -l >/dev/null 2>&1; then
+    echo '1Password SSH agent is responding and lists at least one key.'
+  fi
+  printf '%s\n' \
+    'The SSH agent is bundled with the 1Password desktop app.' \
+    'To enable it, open and sign in to 1Password, then go to Settings > Developer > Use the SSH agent.' \
+    'Use the app’s SSH config snippet to configure OpenSSH if needed; this installer leaves ~/.ssh/config unchanged.'
+fi

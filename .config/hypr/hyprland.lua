@@ -10,6 +10,6 @@ else
     hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 end
 
-for _, name in ipairs({ "looknfeel", "bindings", "navigation", "autostart" }) do
+for _, name in ipairs({ "looknfeel", "bindings", "navigation", "desktop-keys", "autostart" }) do
     dofile(dir .. name .. ".lua")
 end

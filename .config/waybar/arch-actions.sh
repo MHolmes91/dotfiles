@@ -24,7 +24,13 @@ case "${1:-}" in
     zone=$(timedatectl list-timezones | choose 'Time zone') || exit 0
     [[ -n "$zone" ]] || exit 0
     if ! timedatectl set-timezone "$zone"; then warn 'Could not change time zone. Try sudo timedatectl set-timezone from a terminal.'; fi ;;
-  wifi) terminal -e nmtui ;;
+  wifi)
+    # Impala is an iwd client; don't bypass NetworkManager's connection ownership.
+    if ! systemctl is-active --quiet NetworkManager.service &&
+        systemctl is-active --quiet iwd.service && wifi_tui=$(command -v impala); then
+      terminal -e "$wifi_tui"
+    fi
+    terminal -e nmtui ;;
   power)
     case "$(printf '%s\n' 'Lock' 'Suspend' | choose 'Power')" in
       Lock) exec loginctl lock-session ;;
@@ -51,6 +57,7 @@ case "${1:-}" in
       warn 'Install bluetui, blueman, or bluez-utils for Bluetooth controls.'
     fi ;;
   audio)
+    if audio_tui=$(command -v wiremix); then terminal -e "$audio_tui"; fi
     if command -v pavucontrol >/dev/null; then exec uwsm app -- pavucontrol; fi
     choice=$(printf '%s\n' 'Volume up' 'Volume down' 'Toggle mute' | choose 'Audio') || exit 0
     case "$choice" in

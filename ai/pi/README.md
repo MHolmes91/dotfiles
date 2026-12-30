@@ -28,6 +28,12 @@ bash scripts/pi_with_brave.sh
 
 The launcher reads the key once before starting Pi. Searches and MCP reconnects in that Pi process do not contact 1Password, even if the `op` session expires. Sign in again only if a later launch needs it. The key is not saved to disk by the launcher. To check the MCP connection instead of starting an interactive session, run `bash scripts/pi_with_brave.sh mcp list`.
 
+## 1Password SSH agent on Arch
+
+Run `bash scripts/install_op.sh --with-ssh-agent` for the desktop app and OpenSSH in addition to the CLI. The agent comes with the desktop app; the installer reuses installed packages or uses `paru`/`yay` to install them. If the AUR build needs the release signing key, follow [1Password’s Arch installation instructions](https://support.1password.com/install-linux/#arch-linux).
+
+Open 1Password, sign in, and turn on **Settings → Developer → Use the SSH agent**. Import or create an SSH Key item, then use the app’s SSH config snippet if you want OpenSSH to use the agent. The installer does not modify `~/.ssh/config`. To check the agent directly, run `SSH_AUTH_SOCK="$HOME/.1password/agent.sock" ssh-add -l`. To check which agent OpenSSH will use for a specific host, run `ssh -G github.com | grep '^identityagent '`, substituting your host as needed.
+
 ## Saved defaults
 
 The installer seeds the files in this directory without overwriting existing copies. It merges the package list, the pi-cues bundle path, and a missing `btw.tools` setting into the profile's `settings.json`; it does not use or copy credentials, model choices, MCP config, or session state. To share future changes, update the corresponding file here and apply the change to machines that already have a copy. On the standalone Arch workstation, `bash scripts/link_arch_workstation.sh` instead links the portable Pi defaults to this checkout (along with the desktop and shell links), backing up files it replaces. Changes to linked defaults are visible on the next Pi start; rerun the linker if an app replaces a symlink when saving. The main Pi `settings.json`, credentials, and session state remain local. For `/btw`, keep the portable tool defaults in the installer rather than checking in your entire `settings.json`.
