@@ -1,10 +1,7 @@
 /* Snapshot of the installed Omarchy tokyo-night Waybar palette. */
-@define-color foreground #a9b1d6;
-@define-color background #1a1b26;
-
 * {
-  background-color: @background;
-  color: @foreground;
+  background-color: #1a1b26;
+  color: #a9b1d6;
 
   border: none;
   border-radius: 0;
@@ -37,7 +34,8 @@
 #pulseaudio,
 #custom-omarchy,
 #custom-update,
-#custom-recording {
+#custom-recording,
+#custom-syncthing {
   min-width: 12px;
   margin-left: 7.5px;
   margin-right: 17px;
@@ -67,6 +65,19 @@ tooltip {
   font-size: 10px;
 }
 
+#custom-dnd {
+  min-width: 14px;
+  margin: 0 5px 0 8px;
+}
+
+#custom-dnd.on {
+  color: #e0af68;
+}
+
+#custom-dnd.unavailable {
+  opacity: 0.55;
+}
+
 #clock {
   margin-left: 5px;
 }
@@ -93,14 +104,15 @@ tooltip {
   color: #f7768e;
 }
 
-#custom-recording.unavailable {
+#custom-recording.unavailable,
+#custom-syncthing.offline {
   opacity: 0.55;
 }
 
 .custom-mediaplayer {
   padding: 0 10px;
   margin: 0 4px;
-  color: @foreground;
+  color: #a9b1d6;
   background-color: #202330;
 }
 

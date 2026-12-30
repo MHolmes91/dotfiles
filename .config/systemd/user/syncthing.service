@@ -1,0 +1,14 @@
+[Unit]
+Description=Syncthing file synchronization
+After=network.target
+
+[Service]
+Environment=PATH=/usr/local/bin:/usr/bin:%h/.local/bin
+ExecStart=/usr/bin/env syncthing serve --no-browser --no-restart --no-upgrade
+Restart=on-failure
+RestartForceExitStatus=3 4
+SuccessExitStatus=3 4
+RestartSec=3
+
+[Install]
+WantedBy=default.target

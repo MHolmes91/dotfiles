@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=ChatGPT
+Exec=/usr/bin/brave "--app=https://chatgpt.com/"
+TryExec=/usr/bin/brave
+Icon=mark-webapp-chatgpt
+Terminal=false
+Categories=Network;

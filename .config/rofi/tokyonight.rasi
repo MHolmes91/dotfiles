@@ -1,0 +1,47 @@
+/* Tokyo Night — same base colors as Waybar and Mako. */
+* {
+    font: "FiraCode Nerd Font 12";
+    bg: #1a1b26;
+    surface: #24283b;
+    fg: #c0caf5;
+    muted: #a9b1d6;
+    accent: #7aa2f7;
+    urgent: #f7768e;
+    background-color: transparent;
+    text-color: @fg;
+}
+window {
+    location: center;
+    width: 640px;
+    padding: 12px;
+    border: 1px;
+    border-color: @accent;
+    border-radius: 8px;
+    background-color: @bg;
+}
+mainbox {
+    children: [ inputbar, message, listview ];
+    spacing: 8px;
+}
+inputbar {
+    children: [ prompt, entry ];
+    padding: 10px;
+    spacing: 12px;
+    border-radius: 5px;
+    background-color: @surface;
+}
+prompt { text-color: @accent; }
+entry { placeholder: "Type to search…"; placeholder-color: @muted; }
+listview { lines: 9; fixed-height: false; spacing: 2px; scrollbar: false; }
+element {
+    children: [ element-icon, element-text ];
+    spacing: 8px;
+    padding: 7px 10px;
+    border-radius: 4px;
+}
+element selected { background-color: @accent; text-color: @bg; }
+element normal urgent, element alternate urgent { text-color: @urgent; }
+element-icon { size: 20px; vertical-align: 0.5; }
+element-text { text-color: inherit; vertical-align: 0.5; highlight: bold; }
+button { padding: 5px; }
+button selected { background-color: @surface; text-color: @accent; }

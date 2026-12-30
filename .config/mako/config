@@ -1,0 +1,23 @@
+# Tokyo Night — same base colors as Waybar and Rofi.
+font=FiraCode Nerd Font 11
+background-color=#1a1b26
+text-color=#c0caf5
+border-color=#7aa2f7
+border-size=1
+border-radius=8
+width=360
+height=160
+margin=10
+padding=12
+anchor=top-right
+progress-color=over #24283b
+
+on-button-left=invoke-default-action
+on-button-middle=dismiss
+on-button-right=dismiss-all
+
+[urgency=critical]
+border-color=#f7768e
+
+[mode=do-not-disturb]
+invisible=1

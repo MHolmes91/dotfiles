@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=GitHub
+Exec=/usr/bin/brave "--app=https://github.com/"
+TryExec=/usr/bin/brave
+Icon=mark-webapp-github
+Terminal=false
+Categories=Network;

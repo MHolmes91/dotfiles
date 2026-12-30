@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=WhatsApp
+Exec=/usr/bin/brave "--app=https://web.whatsapp.com/"
+TryExec=/usr/bin/brave
+Icon=mark-webapp-whatsapp
+Terminal=false
+Categories=Network;

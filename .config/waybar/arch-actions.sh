@@ -8,7 +8,7 @@ terminal() { exec uwsm app -- ghostty --gtk-single-instance=false "$@"; }
 choose() { rofi -dmenu -i -p "$1"; }
 
 case "${1:-}" in
-  menu) exec rofi -show drun ;;
+  menu) exec bash "${XDG_CONFIG_HOME:-$HOME/.config}/pickers/workstation.sh" apps ;;
   terminal) terminal ;;
   updates) terminal --wait-after-command=true -e bash -c '
     if command -v checkupdates >/dev/null; then
@@ -18,6 +18,8 @@ case "${1:-}" in
       pacman -Qu; status=$?; if [[ $status == 1 ]]; then echo "None found in the local cache."; fi
       echo "Install pacman-contrib for a fresh check without changing the system databases."
     fi' ;;
+  packages)
+    terminal --wait-after-command=true -e bash "${XDG_CONFIG_HOME:-$HOME/.config}/waybar/arch-packages.sh" ;;
   cpu)
     if btop_path=$(command -v btop); then terminal -e "$btop_path"; else terminal -e top; fi ;;
   timezone)

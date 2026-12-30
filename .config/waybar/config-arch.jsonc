@@ -6,7 +6,7 @@
   "height": 26,
   "modules-left": ["custom/update", "custom/omarchy", "hyprland/workspaces"],
   "modules-center": ["custom/other-media", "custom/spotify"],
-  "modules-right": ["group/tray-expander", "bluetooth", "network", "pulseaudio", "cpu", "battery", "custom/weather", "clock"],
+  "modules-right": ["group/tray-expander", "bluetooth", "network", "pulseaudio", "cpu", "battery", "custom/weather", "custom/dnd", "clock"],
   "hyprland/workspaces": {
     "on-click": "activate",
     "format": "{icon}",
@@ -22,7 +22,8 @@
   "custom/update": {
     "format": "",
     "on-click": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/arch-actions.sh\" updates",
-    "tooltip-format": "Check for Arch package updates"
+    "on-click-right": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/arch-actions.sh\" packages",
+    "tooltip-format": "Check updates (left click) · Browse packages (right click)"
   },
   "cpu": {
     "interval": 5,
@@ -35,6 +36,13 @@
     "interval": 1,
     "tooltip": false,
     "on-click-right": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/arch-actions.sh\" timezone"
+  },
+  "custom/dnd": {
+    "exec": "/usr/bin/python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/modules/dnd.py\"",
+    "return-type": "json",
+    "restart-interval": 5,
+    "exec-on-event": false,
+    "on-click": "makoctl mode -t do-not-disturb"
   },
   "custom/weather": {
     "exec": "/usr/bin/python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/modules/weather.py\"",
@@ -86,14 +94,20 @@
   "group/tray-expander": {
     "orientation": "inherit",
     "drawer": {"transition-duration": 600, "children-class": "tray-group-item"},
-    "modules": ["custom/expand-icon", "custom/recording", "tray"]
+    "modules": ["custom/expand-icon", "custom/recording", "custom/syncthing", "tray"]
   },
   "custom/expand-icon": {"format": " ", "tooltip": false},
   "custom/recording": {
     "exec": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/arch-recording.sh\" status",
     "return-type": "json",
     "interval": 2,
-    "on-click": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/arch-recording.sh\" toggle"
+    "on-click": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/pickers/capture.sh\" waybar"
+  },
+  "custom/syncthing": {
+    "exec": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/arch-syncthing.sh\" status",
+    "return-type": "json",
+    "interval": 5,
+    "on-click": "bash \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/arch-syncthing.sh\" open"
   },
   "custom/spotify": {
     "exec": "/usr/bin/python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/modules/mediaplayer.py\" --player spotify",

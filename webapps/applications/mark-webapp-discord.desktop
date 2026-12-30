@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Discord
+Exec=/usr/bin/brave "--app=https://discord.com/channels/@me"
+TryExec=/usr/bin/brave
+Icon=mark-webapp-discord
+Terminal=false
+Categories=Network;

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Slack
+Exec=/usr/bin/brave "--app=https://app.slack.com/client/"
+TryExec=/usr/bin/brave
+Icon=mark-webapp-slack
+Terminal=false
+Categories=Network;

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Google Messages
+Exec=/usr/bin/brave "--app=https://messages.google.com/web/conversations"
+TryExec=/usr/bin/brave
+Icon=mark-webapp-google-messages
+Terminal=false
+Categories=Network;

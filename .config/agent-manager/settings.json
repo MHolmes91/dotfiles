@@ -8,7 +8,6 @@
     "hide_stats": "on",
     "keybindings.session": "{\"editor\":[\"ctrl+n\"]}",
     "notify_finished": "on",
-    "quick_prompt_close": "close",
     "review_scope": "branch",
     "theme": "tokyo night",
     "theme_auto": "on"

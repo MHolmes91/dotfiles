@@ -1,26 +1,9 @@
--- Omarchy-style Super/Command clipboard shortcuts. Keep terminal Ctrl+C intact.
+-- Media keys and direct desktop actions.
 local dsp = hl.dsp
-local terminals = {
-    ["com.mitchellh.ghostty"] = true, ghostty = true, kitty = true,
-    alacritty = true, foot = true, ["footclient"] = true,
-    ["org.gnome.terminal"] = true, ["org.wezfurlong.wezterm"] = true,
-}
-local function clipboard(key)
-    local window = hl.get_active_window()
-    local class = ((window and window.class) or ""):lower()
-    local mods = terminals[class] and "CTRL SHIFT" or "CTRL"
-    -- Send a complete chord to the focused surface without the held Super key.
-    hl.dispatch(dsp.send_key_state({ mods = mods, key = key, state = "down" }))
-    hl.timer(function()
-        hl.dispatch(dsp.send_key_state({ mods = mods, key = key, state = "up" }))
-    end, { timeout = 50, type = "oneshot" })
-end
-hl.bind("SUPER + C", function() clipboard("C") end)
-hl.bind("SUPER + V", function() clipboard("V") end)
 
 -- Match the old Omarchy/Mako notification dismissal shortcuts.
-hl.bind("SUPER + comma", dsp.exec_cmd("makoctl dismiss"))
-hl.bind("SUPER + SHIFT + comma", dsp.exec_cmd("makoctl dismiss --all"))
+hl.bind("SUPER + comma", dsp.exec_cmd("makoctl dismiss"), { description = "Dismiss latest notification" })
+hl.bind("SUPER + SHIFT + comma", dsp.exec_cmd("makoctl dismiss --all"), { description = "Dismiss all notifications" })
 
 local volume_repeat = { locked = true, repeating = true }
 local media_key = { locked = true }

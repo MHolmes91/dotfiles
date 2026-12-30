@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Chrome Remote Desktop
+Exec=/usr/bin/brave "--app=https://remotedesktop.google.com/access"
+TryExec=/usr/bin/brave
+Icon=mark-webapp-chrome-remote-desktop
+Terminal=false
+Categories=Network;

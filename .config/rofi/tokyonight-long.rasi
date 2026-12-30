@@ -1,0 +1,28 @@
+@import "tokyonight.rasi"
+
+/* Position in the results and the size of the current search are separate. */
+listview {
+    scrollbar: true;
+    scrollbar-width: 5px;
+}
+scrollbar {
+    background-color: @surface;
+    handle-color: @accent;
+    handle-width: 5px;
+    handle-rounded-corners: true;
+}
+inputbar {
+    children: [ prompt, entry, result-count ];
+}
+result-count {
+    children: [ num-filtered-rows, textbox-count-separator, num-rows ];
+    orientation: horizontal;
+    expand: false;
+    spacing: 4px;
+}
+num-filtered-rows, textbox-count-separator, num-rows {
+    text-color: @muted;
+    expand: false;
+    vertical-align: 0.5;
+}
+textbox-count-separator { content: "/"; }

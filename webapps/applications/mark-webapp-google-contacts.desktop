@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Google Contacts
+Exec=/usr/bin/brave "--app=https://contacts.google.com/"
+TryExec=/usr/bin/brave
+Icon=mark-webapp-google-contacts
+Terminal=false
+Categories=Network;

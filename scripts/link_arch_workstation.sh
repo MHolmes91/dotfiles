@@ -25,11 +25,25 @@ link_config() {
   ln -s -- "$source" "$target"
 }
 
-for file in hyprland.lua autostart.lua bindings.lua navigation.lua desktop-keys.lua looknfeel.lua hypridle.conf hyprlock.conf; do
+case "${1:-}" in
+  ''|--pickers-only) ;;
+  *) printf 'Usage: %s [--pickers-only]\n' "$0" >&2; exit 2 ;;
+esac
+for file in pickers/workstation.sh pickers/windows.py pickers/capture.sh pickers/notification-actions.py \
+  pickers/clipboard-history.sh \
+  rofi/config.rasi rofi/tokyonight.rasi rofi/tokyonight-long.rasi mako/config; do
+  link_config ".config/$file" "$config/$file"
+done
+if [[ -f "$repo/.config/pickers/keybindings.py" ]]; then
+  link_config .config/pickers/keybindings.py "$config/pickers/keybindings.py"
+fi
+[[ "${1:-}" != --pickers-only ]] || exit 0
+
+for file in hyprland.lua autostart.lua bindings.lua app-shortcuts.lua navigation.lua desktop-keys.lua interaction-keys.lua looknfeel.lua hypridle.conf hyprlock.conf; do
   link_config ".config/hypr/$file" "$config/hypr/$file"
 done
 link_config .config/waybar/config-arch.jsonc "$config/waybar/config.jsonc"
-for file in style.css arch-actions.sh arch-recording.sh modules/weather.py modules/mediaplayer.py; do
+for file in style.css arch-actions.sh arch-packages.sh arch-recording.sh arch-syncthing.sh modules/weather.py modules/mediaplayer.py modules/dnd.py; do
   link_config ".config/waybar/$file" "$config/waybar/$file"
 done
 link_config .config/omarchy/backgrounds/shared/black.png "$config/omarchy/backgrounds/shared/black.png"

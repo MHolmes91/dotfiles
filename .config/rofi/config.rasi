@@ -1,0 +1,7 @@
+configuration {
+    modes: "drun";
+    terminal: "ghostty";
+    show-icons: true;
+}
+
+@theme "tokyonight.rasi"

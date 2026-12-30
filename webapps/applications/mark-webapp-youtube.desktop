@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=YouTube
+Exec=/usr/bin/brave "--app=https://youtube.com/"
+TryExec=/usr/bin/brave
+Icon=mark-webapp-youtube
+Terminal=false
+Categories=Network;

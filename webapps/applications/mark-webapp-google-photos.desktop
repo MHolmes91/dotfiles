@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Google Photos
+Exec=/usr/bin/brave "--app=https://photos.google.com/"
+TryExec=/usr/bin/brave
+Icon=mark-webapp-google-photos
+Terminal=false
+Categories=Network;

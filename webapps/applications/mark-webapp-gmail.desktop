@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Gmail
+Exec=/usr/bin/brave "--app=https://mail.google.com/mail/u/0/#inbox"
+TryExec=/usr/bin/brave
+Icon=mark-webapp-gmail
+Terminal=false
+Categories=Network;

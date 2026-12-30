@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Google Calendar
+Exec=/usr/bin/brave "--app=https://calendar.google.com/calendar/u/0/r/week?pli=1"
+TryExec=/usr/bin/brave
+Icon=mark-webapp-google-calendar
+Terminal=false
+Categories=Network;
